@@ -22,6 +22,10 @@ The browser-based skills need the Playwright MCP:
 claude mcp add playwright -- npx @playwright/mcp@latest --browser chromium --isolated
 ```
 
+## Tripwire gates
+
+The `hooks-example/` folder shows how to make the checks unskippable: two small gate scripts (block `git push` until QA has passed, block "done" while the checklist has open items) plus the settings snippet that wires them into Claude Code's hooks. See `hooks-example/README.md`.
+
 ## The idea behind them
 
 The agent that builds should never be the agent that certifies. Run QA in a separate subagent with its own context, give it the written goals rather than the builder's claims, and make it report failures back instead of asking a human to screenshot every error.

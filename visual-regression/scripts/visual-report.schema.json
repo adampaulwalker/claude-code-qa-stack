@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "visual-report.schema.json",
   "title": "Visual QA Report",
-  "description": "Output format for visual regression test results. Compatible with CPO MCP validate_output evidence format.",
+  "description": "Output format for visual regression test results.",
   "type": "object",
   "required": ["testSuiteName", "timestamp", "overallStatus", "summary", "testResults"],
   "properties": {

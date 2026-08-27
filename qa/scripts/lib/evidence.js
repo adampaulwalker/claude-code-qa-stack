@@ -1,4 +1,4 @@
-// lib/evidence.js - Shared evidence_map JSON formatter for CPO gate compatibility
+// lib/evidence.js - Shared evidence_map JSON formatter
 // Outputs JSON matching the browser_evidence, design_fidelity, and excel_inspection gate formats.
 
 export function createEvidenceMap({ screenshots = [], computedStyles = [], domChecks = [], viewportsTested = [], interactions = [], excelSpec = null, source = 'cli' }) {
