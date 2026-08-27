@@ -420,7 +420,7 @@ export async function runVisualSpec(specPath, options = {}) {
  * Generate a visual_report.json from runVisualSpec results.
  *
  * Output format matches visual-report.schema.json and is compatible
- * with CPO MCP validate_output evidence.
+ * with quality-gate evidence formats.
  *
  * @param {Array} results - Results from runVisualSpec
  * @param {string} outputPath - Directory or file path for the report

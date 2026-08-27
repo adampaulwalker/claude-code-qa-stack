@@ -785,7 +785,7 @@ After extraction is complete, perform a visual comparison to catch any drift bet
 4. **Flag discrepancies** where visual inspection suggests the extraction missed an element, color, or layout detail
 5. **Document** any discrepancies as Bucket A gaps (return to extraction) or Bucket B (design limitation)
 
-This is a manual verification step during extraction. The automated pixel-diff comparison is handled by `/qa --mode design-fidelity` during the build phase.
+This is a manual verification step during extraction. The automated pixel-diff comparison is handled during the build phase by the companion `visual-regression` skill.
 
 ##### Figma File Quality Checklist
 
@@ -1678,9 +1678,9 @@ Elements appearing across areas should have consistent properties.
 
 > **Cross-ref:** This audit step verifies reconciliation was done correctly. For the output format used in the finished CONTRACT.md, see **Section 11: Reconciled Specifications** in the Required Doc Sections table below.
 
-When a contract draws from multiple sources (Figma + ADO user stories, Figma + data exports, spec docs + live API), raw values from each source MUST be reconciled into a single synthesized spec per element before the contract is finalized. The contract must contain **decisions, not inputs to decisions.**
+When a contract draws from multiple sources (Figma + tracker user stories, Figma + data exports, spec docs + live API), raw values from each source MUST be reconciled into a single synthesized spec per element before the contract is finalized. The contract must contain **decisions, not inputs to decisions.**
 
-**Why this exists:** In one prior project, Figma showed Trial Status at 156px (placeholder data: "Completed"). ADO said "column widths accommodate content." The semantic definitions listed 7 possible values, the longest being "Active, not recruiting" (~200px rendered). These three facts lived in separate contract sections. At build time, the builder grabbed the Figma number (most specific), and the badge overflowed. The hierarchy rule existed but was never applied because the conflict was never detected.
+**Why this exists:** In one prior project, Figma showed Trial Status at 156px (placeholder data: "Completed"). The user story said "column widths accommodate content." The semantic definitions listed 7 possible values, the longest being "Active, not recruiting" (~200px rendered). These three facts lived in separate contract sections. At build time, the builder grabbed the Figma number (most specific), and the badge overflowed. The hierarchy rule existed but was never applied because the conflict was never detected.
 
 **Reconciliation process for every dimension that depends on content:**
 
@@ -2198,7 +2198,7 @@ Every Figma discovery contract MUST contain these sections. If any section is mi
 | 8 | **Negative Constraints** | Per-element: what MUST NOT be present (borders, shadows, hover states, wrappers) |
 | 9 | **Asset Registry** | Every icon/illustration with Figma node ID, export format, per-context variants |
 | 10 | **Open Gaps / Assumptions** | Unresolved items, developer decisions required, platform gaps, design gaps |
-| 11 | **Reconciled Specifications** | Per-element synthesized specs when multiple sources exist (Figma + ADO + data). See below. |
+| 11 | **Reconciled Specifications** | Per-element synthesized specs when multiple sources exist (Figma + user stories + data). See below. |
 
 ### Section 11: Reconciled Specifications (MANDATORY for multi-source contracts)
 
@@ -2287,19 +2287,13 @@ For downstream automation (QA design-fidelity mode, any design-fidelity gate), t
 ```
 
 This schema enables:
-- `/qa --mode design-fidelity` to compare computed CSS against expected values
+- The companion `visual-regression` skill to compare rendered output against the design
 - Any design-fidelity gate to validate build output against contract specs
 - Automated drift detection between contract and implementation
 
 ### QA Design Fidelity Integration (Phase 2 placeholder)
 
-After the contract is produced, downstream QA can run design fidelity checks:
-
-```
-/qa --mode design-fidelity --contract {output_dir}/CONTRACT.md
-```
-
-This mode (implemented in the QA skill) compares built CSS computed styles against the CONTRACT.md element specifications. Thresholds:
+After the contract is produced, downstream QA can run design fidelity checks with the companion `visual-regression` skill (pixel comparison) or a computed-styles comparison against the CONTRACT.md element specifications. Thresholds:
 - Colors: exact match (hex comparison)
 - Spacing/dimensions: +/-1px tolerance
 - Typography: exact match (+/-0.5px line-height)
