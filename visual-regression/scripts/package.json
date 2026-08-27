@@ -1,0 +1,12 @@
+{
+  "name": "visual-regression-scripts",
+  "version": "1.0.0",
+  "description": "Comparison engine for the visual-regression skill",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "sharp": "^0.34.5"
+  }
+}

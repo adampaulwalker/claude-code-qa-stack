@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visual-spec.schema.json",
+  "title": "Visual QA Spec",
+  "description": "Configuration for multi-page visual regression testing. Defines screens to compare against Figma designs or approved baselines.",
+  "type": "object",
+  "required": ["screens"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable name for this test suite"
+    },
+    "screens": {
+      "type": "array",
+      "description": "List of screens to test. Each screen defines a comparison between a reference image and a live screenshot.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "url"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique identifier for this screen (used as baseline key and in reports)"
+          },
+          "url": {
+            "type": "string",
+            "description": "Live page URL to capture for comparison"
+          },
+          "figma": {
+            "type": "object",
+            "description": "Figma design reference for this screen",
+            "required": ["fileKey", "nodeId"],
+            "properties": {
+              "fileKey": {
+                "type": "string",
+                "description": "Figma file key from the URL"
+              },
+              "nodeId": {
+                "type": "string",
+                "description": "Figma node ID (colon-separated, e.g. '80261:8091')"
+              }
+            },
+            "additionalProperties": false
+          },
+          "viewport": {
+            "type": "object",
+            "description": "Browser viewport dimensions for capturing the live screenshot",
+            "properties": {
+              "width": {
+                "type": "number",
+                "minimum": 1,
+                "default": 1440
+              },
+              "height": {
+                "type": "number",
+                "minimum": 1,
+                "default": 900
+              }
+            },
+            "additionalProperties": false
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.01,
+            "description": "Max allowed mismatch ratio (0-1). 0.01 = 1% of pixels can differ."
+          },
+          "pixelThreshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.1,
+            "description": "Per-pixel color sensitivity for pixelmatch (0-1). Lower = stricter."
+          },
+          "waitFor": {
+            "type": "string",
+            "description": "Wait strategy before capturing: 'networkidle', 'load', 'domcontentloaded', or a CSS selector to wait for.",
+            "default": "networkidle"
+          },
+          "ignore": {
+            "type": "array",
+            "description": "CSS selectors of elements to mask before comparison (timestamps, avatars, dynamic content)",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "baselineSource": {
+            "type": "string",
+            "enum": ["figma", "live"],
+            "default": "figma",
+            "description": "Whether the reference baseline comes from a Figma export or an approved live screenshot"
+          },
+          "screenshots": {
+            "type": "object",
+            "description": "Pre-captured screenshot paths. Populated by the agent before running comparison. Paths can be absolute or relative to the spec file.",
+            "properties": {
+              "reference": {
+                "type": "string",
+                "description": "Path to the reference/baseline screenshot (Figma export or approved live capture)"
+              },
+              "live": {
+                "type": "string",
+                "description": "Path to the current live screenshot to compare against the reference"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

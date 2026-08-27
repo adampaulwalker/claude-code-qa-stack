@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visual-report.schema.json",
+  "title": "Visual QA Report",
+  "description": "Output format for visual regression test results. Compatible with CPO MCP validate_output evidence format.",
+  "type": "object",
+  "required": ["testSuiteName", "timestamp", "overallStatus", "summary", "testResults"],
+  "properties": {
+    "testSuiteName": {
+      "type": "string",
+      "description": "Name of the visual spec that was tested"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the test suite ran"
+    },
+    "overallStatus": {
+      "type": "string",
+      "enum": ["PASSED", "FAILED"],
+      "description": "PASSED if all screens are within threshold, FAILED if any screen exceeds threshold"
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "skipped"],
+      "properties": {
+        "total": {
+          "type": "number",
+          "description": "Total number of screens in the spec"
+        },
+        "passed": {
+          "type": "number",
+          "description": "Screens within mismatch threshold"
+        },
+        "failed": {
+          "type": "number",
+          "description": "Screens exceeding mismatch threshold"
+        },
+        "skipped": {
+          "type": "number",
+          "description": "Screens skipped due to missing screenshots or errors"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testResults": {
+      "type": "array",
+      "description": "Per-screen comparison results",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Screen name from the visual spec"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASSED", "FAILED", "SKIPPED"],
+            "description": "Comparison result for this screen"
+          },
+          "url": {
+            "type": "string",
+            "description": "Live URL that was tested"
+          },
+          "figmaNodeId": {
+            "type": ["string", "null"],
+            "description": "Figma node ID if a Figma reference was used"
+          },
+          "pixelMismatchPercentage": {
+            "type": ["number", "null"],
+            "description": "Percentage of pixels that differed (0-100)"
+          },
+          "threshold": {
+            "type": ["number", "null"],
+            "description": "Threshold that was applied (0-1 ratio)"
+          },
+          "diffImagePath": {
+            "type": ["string", "null"],
+            "description": "Path to the generated diff image, or null if comparison was skipped"
+          },
+          "liveScreenshotPath": {
+            "type": ["string", "null"],
+            "description": "Path to the live screenshot that was compared"
+          },
+          "referenceScreenshotPath": {
+            "type": ["string", "null"],
+            "description": "Path to the reference screenshot (Figma or baseline)"
+          },
+          "error": {
+            "type": ["string", "null"],
+            "description": "Error message if the comparison failed or was skipped"
+          },
+          "discrepancies": {
+            "type": "array",
+            "description": "Structured list of detected differences (populated by agents doing CSS-level analysis)",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["pixel", "css"],
+                  "description": "Whether this is a pixel-level or CSS property-level discrepancy"
+                },
+                "selector": {
+                  "type": ["string", "null"],
+                  "description": "CSS selector of the element with the discrepancy"
+                },
+                "property": {
+                  "type": ["string", "null"],
+                  "description": "CSS property name (e.g. 'font-size', 'color', 'padding')"
+                },
+                "expected": {
+                  "type": ["string", "null"],
+                  "description": "Expected value from the design spec"
+                },
+                "actual": {
+                  "type": ["string", "null"],
+                  "description": "Actual value found in the live page"
+                }
+              },
+              "additionalProperties": false
+            },
+            "default": []
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

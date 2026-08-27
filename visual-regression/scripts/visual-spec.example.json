@@ -1,0 +1,48 @@
+{
+  "$schema": "./visual-spec.schema.json",
+  "name": "Example App Visual QA",
+  "screens": [
+    {
+      "name": "homepage",
+      "url": "https://app.example.com/",
+      "figma": {
+        "fileKey": "YOUR_FIGMA_FILE_KEY",
+        "nodeId": "1:2"
+      },
+      "viewport": { "width": 1440, "height": 900 },
+      "threshold": 0.02,
+      "pixelThreshold": 0.1,
+      "waitFor": "networkidle",
+      "ignore": [".timestamp", ".user-avatar"],
+      "baselineSource": "figma"
+    },
+    {
+      "name": "dashboard",
+      "url": "https://app.example.com/dashboard",
+      "figma": {
+        "fileKey": "YOUR_FIGMA_FILE_KEY",
+        "nodeId": "1:34"
+      },
+      "viewport": { "width": 1440, "height": 900 },
+      "threshold": 0.02,
+      "pixelThreshold": 0.1,
+      "waitFor": ".dashboard-grid",
+      "ignore": [".last-updated"],
+      "baselineSource": "figma"
+    },
+    {
+      "name": "settings",
+      "url": "https://app.example.com/settings",
+      "figma": {
+        "fileKey": "YOUR_FIGMA_FILE_KEY",
+        "nodeId": "1:56"
+      },
+      "viewport": { "width": 1440, "height": 1200 },
+      "threshold": 0.03,
+      "pixelThreshold": 0.1,
+      "waitFor": "networkidle",
+      "ignore": [".scroll-indicator"],
+      "baselineSource": "figma"
+    }
+  ]
+}
